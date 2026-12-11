@@ -79,6 +79,37 @@ python -c "from src.batch_processor import simulate_micro_batches; simulate_micr
 
 Comparer les fichiers `performance_log.csv` produits dans les deux dossiers de journaux. Les temps dépendent du matériel, du cache disque et des autres processus ; conserver la même machine et répéter les mesures pour une comparaison défendable. Ce benchmark relit et réécrit le dataset complet à chaque exécution.
 
-## Périmètre restant
+# DataPulse | Intelligent Data Observability
 
-Le dashboard Power BI et son raccordement aux journaux ne sont pas inclus dans les parties 1 à 4. Les seuils de détection et les résultats de performance doivent être validés sur plusieurs exécutions et avec des périodes de référence représentatives avant toute mise en production.
+**Big Data Engineering · Data Quality · Business Intelligence**
+
+DataPulse is an interactive Power BI monitoring platform for the **US Accidents (2016–2023)** dataset. It transforms the quality, anomaly and performance metrics produced by the Python processing pipeline into a decision-support interface for data engineers and analysts.
+
+## 1. Vision
+
+A data pipeline should not only process large volumes of information: it should also provide visibility into the reliability of its outputs. Our objective is to make data quality measurable, understandable and actionable.
+
+DataPulse follows a progressive analytical approach: **monitor → identify → investigate → decide**. Rather than displaying every available metric on a single screen, each report page answers a specific question. The interface uses a restrained lavender visual identity, a consistent navigation system and meaningful risk highlights to make technical information easier to interpret.
+
+![DataPulse overview](dashboard/assets/overview.png)
+
+## 2. How DataPulse works
+
+The solution separates data processing from analytical monitoring. The Python layer reads the source CSV in micro-batches, executes quality rules, detects statistical anomalies and records processing statistics. Power BI imports the resulting monitoring logs instead of loading the original multimillion-row dataset into the report.
+
+```mermaid
+flowchart TD
+    A[US Accidents CSV] --> B[Python / Pandas micro-batches]
+    B --> C[Quality rules]
+    B --> D[Anomaly and drift detection]
+    B --> E[Performance measurements]
+    C --> F[Quality metrics CSV]
+    D --> G[Alert log CSV]
+    E --> H[Performance log CSV]
+    E --> I[Benchmark comparison CSV]
+    F --> J[Power Query]
+    G --> J
+    H --> J
+    I --> J
+    J --> K[Semantic model and DAX]
+    K --> L[DataPulse analytical report]
